@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.eml
+*.pcap
+*.pcapng
+*.zip
+__pycache__/
+.venv/
+private-evidence/
+credentials/

@@ -1,88 +1,37 @@
-# Enterprise SOC Operations
+# Enterprise SOC Operations Lab
 
-## Phishing Threat Investigation & Detection Engineering
+An independent security operations portfolio project using Splunk Enterprise and Python to investigate a synthetic phishing-to-endpoint scenario. This is a personal lab, not a production SOC or employer engagement.
 
-An independent cybersecurity project demonstrating
-SOC alert triage, phishing analysis, SIEM investigation,
-detection engineering, and incident escalation.
+## Implemented work
 
-## Technology Stack
+- Generated and ingested 307 synthetic events across email, endpoint, network and identity sources.
+- Developed and ran an initial custom SPL phishing detection (DET-001).
+- Investigated endpoint process activity and network connections using SPL.
+- Identified an identity telemetry coverage gap; missing telemetry is not evidence of absence of compromise.
 
-- Splunk Enterprise
-- Splunk Processing Language (SPL)
-- Python
-- LetsDefend
-- VirusTotal
-- MITRE ATT&CK
+## Investigation evidence
 
-## Project Results
+### Endpoint analysis
 
-| Metric | Result |
-|---|---|
-| Training playbook score | 100% |
-| Synthetic events generated | 307 |
-| Events successfully indexed | 307 |
-| Duplicate event IDs | 0 |
-| Active telemetry indexes | 4 |
-| Custom detection rules tested | 1 |
-| Affected simulated workstations | 1 |
+The search returned two synthetic process records involving curl and PowerShell archive extraction. These records demonstrate investigative pivots, not confirmed malware execution.
 
-## Investigation Workflow
+![Splunk endpoint investigation](screenshots/splunk-endpoint-investigation.png)
 
-1. Phishing alert triage
-2. Email header and authentication analysis
-3. Threat intelligence enrichment
-4. SIEM detection validation
-5. Endpoint process investigation
-6. Network traffic correlation
-7. Incident scoping
-8. Identity investigation
-9. Incident classification and escalation
+### Network analysis
 
-## Architecture
+The search returned two synthetic allowed network connections. The domains use the reserved `.invalid` suffix and IP addresses use documentation ranges.
 
-Python Telemetry Generator
-        |
-        v
-Structured JSON Security Events
-        |
-        v
-Splunk Enterprise
-        |
-        v
-SPL Detection and Analyst Investigation
-        |
-        v
-Incident Documentation and Escalation
+![Splunk network investigation](screenshots/splunk-network-investigation.png)
 
-## Repository Structure
+## Repository components
 
-- automation/ - Telemetry generation and ingestion
-- config/ - Splunk configuration
-- detections/ - Custom SPL detection rules
-- investigations/ - Incident investigation reports
-- sample-data/ - Synthetic security telemetry
-- screenshots/ - Sanitized investigation evidence
-- validation/ - Detection validation evidence
+- `automation/ingestion/` — telemetry generation and ingestion scripts
+- `config/splunk/` — parsing configuration
+- `detections/splunk/` — SPL detection logic
+- `sample-data/` — synthetic event records
+- `screenshots/` — original lab evidence
+- [Publication and disclosure notice](documentation/publication-and-disclosure.md)
 
-## Featured Investigation
+## Limitations and next steps
 
-[IR-001: Phishing Threat Investigation](investigations/phishing/IR-001/incident-report.md)
-
-## Featured Detection
-
-[DET-001: Recruitment Phishing](detections/splunk/DET-001.spl)
-
-## Disclaimer
-
-This project is an independent educational lab.
-Public telemetry is synthetic and does not contain
-production security data or live malicious infrastructure.
-
-## Author
-
-Nawid Farani
-
-CompTIA Security+ | CompTIA CySA+ |
-AWS Solutions Architect - Associate |
-AWS Cloud Practitioner | Splunk Core Certified User
+The initial detection matched the intended synthetic email. Broader detection validation, Microsoft Sentinel integration, automated response and dashboard development are future work, not completed capabilities. Synthetic test results do not establish production detection effectiveness.

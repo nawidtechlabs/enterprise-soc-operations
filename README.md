@@ -58,3 +58,18 @@ to respect platform publication guidelines.
 
 Independent technical demonstrations can be provided
 during interviews.
+
+## SIEM Validation and Email Investigation
+
+### Telemetry Ingestion Validation
+Verified 307 synthetic security events across four
+telemetry sources with no duplicate event IDs within
+each index.
+
+![Telemetry Validation](screenshots/splunk-ingestion-validation.png)
+
+### Email Investigation
+Investigated suspicious recruitment-themed email activity,
+including sender, recipient, URL and delivery status.
+
+![Email Investigation](screenshots/splunk-email-investigation.png)

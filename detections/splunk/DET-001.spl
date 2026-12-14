@@ -1,0 +1,25 @@
+index=soc_email sourcetype="soc:json"
+event_type="email_delivery" action="allowed"
+| eval subject_normalized=lower(subject)
+| eval sender_domain_normalized=lower(sender_domain)
+| eval claimed_brand_normalized=lower(claimed_brand)
+| where claimed_brand_normalized="coinbase"
+    AND sender_domain_normalized!="coinbase.com"
+    AND (
+        like(subject_normalized,"%hiring%")
+        OR like(subject_normalized,"%recruitment%")
+        OR like(subject_normalized,"%assessment%")
+    )
+    AND isnotnull(url)
+    AND len(trim(url))>0
+| eval detection_id="DET-001"
+| eval severity="high"
+| eval mitre_technique="T1566.002"
+| eval authentication_status=if(
+    spf="pass" AND dkim="pass" AND dmarc="pass",
+    "authenticated_sender",
+    "authentication_anomaly"
+)
+| table _time event_id detection_id severity
+    mitre_technique hostname sender recipient
+    subject url spf dkim dmarc authentication_status

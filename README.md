@@ -35,3 +35,26 @@ The search returned two synthetic allowed network connections. The domains use t
 ## Limitations and next steps
 
 The initial detection matched the intended synthetic email. Broader detection validation, Microsoft Sentinel integration, automated response and dashboard development are future work, not completed capabilities. Synthetic test results do not establish production detection effectiveness.
+
+## Technical Demonstrations & Interview Discussion
+
+Additional investigation evidence is maintained privately
+for personal reference and interview preparation.
+
+I welcome opportunities to discuss or demonstrate:
+
+- SOC alert triage and incident prioritization
+- Phishing and email header analysis
+- Threat intelligence and IOC enrichment
+- Endpoint and network investigations
+- Splunk detection engineering
+- Security telemetry and visibility gaps
+- Incident documentation and escalation
+- Python-based telemetry automation
+
+Third-party training materials and exercise solutions
+are intentionally excluded from this public repository
+to respect platform publication guidelines.
+
+Independent technical demonstrations can be provided
+during interviews.
